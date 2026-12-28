@@ -1,86 +1,63 @@
-# SecureOS Lab — Group 19
+# SecureOS Lab – Group 19
 
-An interactive, responsive educational simulator for **OS Security and Password Management**. Built for Operating Systems Assignment 5 using plain HTML, CSS and JavaScript. It is designed for GitHub Pages and requires no build step, server, API key or database.
+### OS Security and Password Management Simulator
 
-## Live demo features
+An interactive educational simulator designed to demonstrate operating system security concepts, password strength evaluation, authentication, account lockout and password management practices.
 
-- **Password strength analyser:** evaluates sample input against four visible criteria (12+ characters, upper/lowercase, number and symbol).
-- **Simulated login:** checks a fixed classroom demo account.
-- **MFA flow:** requires a second, six-digit demonstration code after the password check.
-- **Account lockout:** blocks further login attempts after three consecutive incorrect passwords; reset starts a fresh demonstration.
-- **Security guide:** explains password strength, authentication, MFA and lockout.
-- Responsive dark dashboard layout with sidebar navigation and interactive status feedback.
+## Project Information
 
-## Demo credentials
-
-Use only these public sample values for the classroom demonstration:
-
-| Field | Demo value |
+| Detail | Information |
 |---|---|
-| Username | `student` |
-| Password | `Secure@123` |
-| MFA code | `246810` |
+| Project | OS Security and Password Management Simulator |
+| Group | 19 |
+| Subject | Operating Systems |
+| College | Acropolis Institute of Technology and Research, Indore |
+| Branch | B.Tech CSIT |
+| Academic Session | 2026–27 |
 
-## Important security note
+## Team Members
 
-This is **not real authentication**. It does not connect to a server, transmit credentials, create accounts, store passwords, or provide production security. The password analyser and login fields are educational demonstrations. Do not enter a real or reused password. The sample credentials and MFA code are visible in the source code by design.
+1. Aayush Dhakad
+2. Mehul Vijayvargiya
+3. Karan Singh Bhadoriya
 
-## Run locally
+## Features
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser, or use the VS Code **Live Server** extension.
-3. No installation or dependency setup is required.
+- Password Strength Analyzer
+- User Authentication Simulation
+- Multi-Factor Authentication (MFA)
+- Account Lockout After Failed Login Attempts
+- Password Security Awareness
+- Interactive Security Dashboard
+- Responsive User Interface
 
-## Deploy with GitHub Pages
-
-1. Create a **public** GitHub repository, for example `group19-os-security-simulator`.
-2. Upload `index.html`, `styles.css`, `app.js` and this `README.md` to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Choose branch `main` and folder `/ (root)`, then click **Save**.
-6. Wait for the Pages deployment to finish. The live URL will be shown on the Pages settings screen and usually follows this pattern:
-   `https://YOUR-GITHUB-USERNAME.github.io/group19-os-security-simulator/`
-
-## Test cases
-
-| Test | Input / action | Expected result |
-|---|---|---|
-| Strength 1 | `abc` | Weak rating; only applicable criteria pass |
-| Strength 2 | `Secure@123456` | Strong rating; all four criteria pass |
-| Login success | `student` / `Secure@123` | Password accepted; MFA panel appears |
-| MFA success | `246810` after valid login | Access granted message appears |
-| Wrong password | Enter an incorrect password three times | Login is locked; further attempts disabled |
-| Reset | Click **Reset authentication demo** | Attempts and fields reset; login becomes available |
-| Invalid MFA | Enter a wrong six-digit code | Verification is rejected; user can retry |
-
-## Team contributions
-
-Add the actual names and contributions of all group members before final submission. Suggested contribution areas:
-
-- UI layout, responsive styling and navigation
-- Password-strength criteria and feedback logic
-- Simulated login, MFA and lockout state handling
-- Testing, documentation and GitHub Pages deployment
-
-## Technologies
+## Technologies Used
 
 - HTML5
-- CSS3 (responsive layout, transitions and visual states)
-- Vanilla JavaScript (client-side educational simulation)
-- GitHub Pages (static hosting)
+- CSS3
+- JavaScript
+- GitHub
+- GitHub Pages
 
-## Assignment mapping
+## Project Objective
 
-| Assignment requirement | Implemented in |
-|---|---|
-| Password-strength feedback | Password strength analyser |
-| Simulated login | Demo credentials and login verification |
-| MFA flow | Six-digit second-factor demonstration |
-| Lockout demonstration | Three-failure lockout and reset |
-| Security guidance | Security concepts section |
+The main objective of this project is to provide an interactive learning environment where students can understand basic operating system security concepts and common password management practices through practical demonstrations.
 
----
+## How to Run
 
-**Group:** 19  
-**Project:** OS Security and Password Management Simulator  
-**Course:** Operating Systems — Assignment 5
+1. Clone or download this repository.
+2. Open the project folder.
+3. Open `index.html` in a web browser.
+4. Explore the available security simulations.
+
+## Educational Disclaimer
+
+This project is developed strictly for educational purposes. It demonstrates simulated authentication and security concepts and does not provide production-level authentication or real-world security protection.
+
+## Developed By
+
+**Group 19 – B.Tech CSIT**
+
+Acropolis Institute of Technology and Research, Indore
+
+Academic Session 2026–27
