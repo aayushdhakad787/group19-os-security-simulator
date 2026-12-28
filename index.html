@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive educational simulator for operating-system security, password strength, simulated authentication, MFA and account lockout." />
+  <meta name="theme-color" content="#0b1220" />
+  <title>SecureOS Lab | OS Security Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="SecureOS Lab home">
+        <span class="brand-mark">S</span><span><strong>SecureOS</strong><small>OPERATING SYSTEMS LAB</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>◈</span> Overview</a>
+        <a class="nav-link" href="#simulator"><span>⌘</span> Live simulator</a>
+        <a class="nav-link" href="#security"><span>✧</span> Security guide</a>
+        <a class="nav-link" href="#about"><span>ⓘ</span> About project</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>Educational mode active</span>
+        <p>Group 19 · OS Assignment 5</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Operating Systems <span>/</span> Security &amp; Authentication</div>
+        <div class="top-pill"><span class="pulse"></span> SIMULATION ONLINE</div>
+      </header>
+
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> GROUP 19 · INTERACTIVE LEARNING</div>
+          <h1>OS Security &amp;<br><em>Password Management</em></h1>
+          <p>Explore how operating systems protect user accounts through stronger passwords, authentication checks, multi-factor authentication and temporary account lockouts.</p>
+          <div class="hero-actions"><a class="primary-button" href="#simulator">Launch simulator <span>↗</span></a><a class="text-button" href="#security">Explore security concepts ↓</a></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of a protected digital account">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="shield-glow"></div>
+          <div class="shield-card"><div class="shield-icon">⌑</div><div class="shield-check">✓</div></div>
+          <div class="float-chip chip-top"><span class="mini-dot green"></span> Identity verified</div>
+          <div class="float-chip chip-bottom"><span class="lock-mini">▣</span> Secure session</div>
+          <div class="visual-caption">PROTECTION LAYER <b>01 / 04</b></div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Simulator features">
+        <article class="stat-card"><div class="stat-icon blue">⌁</div><div><strong>Password strength</strong><span>Real-time feedback</span></div><b>01</b></article>
+        <article class="stat-card"><div class="stat-icon purple">◉</div><div><strong>Simulated login</strong><span>Authentication flow</span></div><b>02</b></article>
+        <article class="stat-card"><div class="stat-icon teal">✣</div><div><strong>Multi-factor auth</strong><span>Second verification step</span></div><b>03</b></article>
+        <article class="stat-card"><div class="stat-icon orange">⛨</div><div><strong>Account lockout</strong><span>Failed-attempt protection</span></div><b>04</b></article>
+      </section>
+
+      <section class="section-heading" id="simulator">
+        <div><div class="eyebrow">HANDS-ON WORKSPACE</div><h2>Authentication simulator</h2><p>Try the demo flow. All entered values stay in this browser session and are never sent or saved.</p></div>
+        <span class="demo-badge"><span></span> DEMO ENVIRONMENT</span>
+      </section>
+
+      <section class="simulator-grid">
+        <article class="panel strength-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">MODULE 01</span><h3>Password strength analyser</h3></div><span class="panel-symbol">⌁</span></div>
+          <p class="panel-description">Type a sample password to see how length and character variety affect its estimated strength.</p>
+          <label class="field-label" for="strengthPassword">SAMPLE PASSWORD</label>
+          <div class="input-wrap"><input id="strengthPassword" type="password" autocomplete="off" placeholder="Enter a sample password" maxlength="128"><button class="visibility-button" data-toggle="strengthPassword" type="button" aria-label="Show password">◉</button></div>
+          <div class="strength-row"><span>STRENGTH</span><strong id="strengthLabel" class="muted">Not evaluated</strong></div>
+          <div class="strength-meter"><i id="strengthMeter"></i></div>
+          <div class="criteria-list">
+            <div class="criterion" id="criterionLength"><span>✓</span> At least 12 characters</div>
+            <div class="criterion" id="criterionUpper"><span>✓</span> Uppercase and lowercase letters</div>
+            <div class="criterion" id="criterionNumber"><span>✓</span> Contains a number</div>
+            <div class="criterion" id="criterionSymbol"><span>✓</span> Contains a symbol</div>
+          </div>
+          <div class="tip-box"><span>✦</span><p><b>Security tip</b> Use a unique passphrase and never reuse passwords across accounts.</p></div>
+        </article>
+
+        <article class="panel login-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">MODULE 02 + 03</span><h3>Simulated account login</h3></div><span class="panel-symbol">◉</span></div>
+          <p class="panel-description">A local demonstration of password verification followed by a second-factor check.</p>
+          <div class="demo-credentials"><span>DEMO CREDENTIALS</span><b>Username: student</b><b>Password: Secure@123</b><small>Use only these sample credentials in this exercise.</small></div>
+          <label class="field-label" for="username">USERNAME</label>
+          <input class="text-input" id="username" type="text" autocomplete="off" placeholder="Enter demo username" maxlength="40">
+          <label class="field-label" for="loginPassword">PASSWORD</label>
+          <div class="input-wrap"><input id="loginPassword" type="password" autocomplete="off" placeholder="Enter demo password" maxlength="128"><button class="visibility-button" data-toggle="loginPassword" type="button" aria-label="Show password">◉</button></div>
+          <div class="attempt-row"><span>FAILED ATTEMPTS</span><strong id="attemptCount">0 / 3</strong></div>
+          <div class="attempt-track"><i id="attemptMeter"></i></div>
+          <button class="action-button" id="loginButton" type="button">Verify credentials <span>→</span></button>
+          <div class="feedback" id="loginFeedback" role="status" aria-live="polite">Waiting for login attempt.</div>
+          <div class="mfa-box hidden" id="mfaBox">
+            <div class="mfa-title"><span class="mfa-icon">✣</span><div><b>Second-factor verification</b><small>Enter the demo verification code.</small></div></div>
+            <div class="demo-code">DEMO CODE <strong>246810</strong></div>
+            <label class="field-label" for="mfaCode">6-DIGIT CODE</label>
+            <input class="text-input code-input" id="mfaCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+            <button class="action-button secondary-button" id="mfaButton" type="button">Verify second factor <span>→</span></button>
+            <div class="feedback" id="mfaFeedback" role="status" aria-live="polite">Awaiting second factor.</div>
+          </div>
+          <div class="success-box hidden" id="successBox"><span>✓</span><div><b>Access granted</b><small>Both authentication steps were completed in the demo.</small></div></div>
+          <button class="reset-button" id="resetButton" type="button">↻ Reset authentication demo</button>
+        </article>
+      </section>
+
+      <section class="lockout-strip">
+        <div class="lockout-icon">⛨</div><div><span class="panel-kicker">PROTECTION MECHANISM</span><h3>How account lockout works</h3><p>After three consecutive incorrect password attempts, this demo temporarily blocks further login attempts. Reset the demo to start again. Real systems may use timed lockouts, monitoring and recovery procedures.</p></div>
+        <div class="lockout-visual"><div class="lock-bar"><i id="lockBar"></i></div><span id="lockStatus">ACCOUNT STATUS: ACTIVE</span></div>
+      </section>
+
+      <section class="security-section" id="security">
+        <div class="eyebrow">LEARN THE BASICS</div><h2>Security concepts, simplified.</h2><p class="section-intro">The ideas behind the controls in this simulator.</p>
+        <div class="concept-grid">
+          <article class="concept-card"><div class="concept-number">01</div><div class="concept-icon blue">⌁</div><h3>Password strength</h3><p>A strong password is long, unique and difficult to guess. Length and unpredictability matter more than relying on predictable substitutions.</p><span class="concept-tag">PREVENTION</span></article>
+          <article class="concept-card"><div class="concept-number">02</div><div class="concept-icon purple">◉</div><h3>Authentication</h3><p>Authentication checks whether a person or process is who it claims to be before access to a protected resource is granted.</p><span class="concept-tag">IDENTITY CHECK</span></article>
+          <article class="concept-card"><div class="concept-number">03</div><div class="concept-icon teal">✣</div><h3>Multi-factor authentication</h3><p>MFA combines independent factors, such as something you know and something you have, to make account takeover harder.</p><span class="concept-tag">EXTRA LAYER</span></article>
+          <article class="concept-card"><div class="concept-number">04</div><div class="concept-icon orange">⛨</div><h3>Account lockout</h3><p>Rate limits or temporary lockouts slow repeated guessing attempts. Recovery should be secure and avoid permanently denying legitimate users.</p><span class="concept-tag">ABUSE CONTROL</span></article>
+        </div>
+      </section>
+
+      <section class="about-panel" id="about"><div><span class="panel-kicker">ABOUT THIS ASSIGNMENT</span><h2>Operating Systems · Assignment 5</h2><p>Group 19 — OS Security and Password Management Simulator. This project demonstrates password-strength guidance, simulated login, MFA and account lockout through an interactive educational interface.</p></div><div class="about-meta"><span>PROJECT TYPE<strong>Interactive web simulator</strong></span><span>TECHNOLOGIES<strong>HTML · CSS · JavaScript</strong></span><span>AUTHENTICATION<strong>Educational only</strong></span></div></section>
+      <footer><span>© 2026 SecureOS Lab · Group 19</span><span>Built for learning. Not a real authentication service.</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
